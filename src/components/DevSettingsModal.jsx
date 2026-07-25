@@ -83,7 +83,7 @@ export const DevSettingsModal = () => {
                 type="text"
                 value={inputUrl}
                 onChange={(e) => setInputUrl(e.target.value)}
-                placeholder="http://localhost:5000/api"
+                placeholder="http://localhost:5000/api/v1"
                 className="glass-input w-full rounded-xl py-2.5 px-3.5 text-sm font-mono"
               />
               <p className="text-[11px] text-slate-400">

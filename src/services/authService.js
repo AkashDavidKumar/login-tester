@@ -44,7 +44,7 @@ export const authService = {
     }
   },
 
-  // Ping Backend Health Check
+  // Ping Backend Health Check (/health -> resolves to /api/v1/health)
   pingBackend: async () => {
     const response = await api.get('/health');
     return response.data;
@@ -75,6 +75,27 @@ export const authService = {
     const response = await api.get('/auth/test-invalid-jwt', {
       headers: { Authorization: 'Bearer invalid_malformed_token_12345' }
     });
+    return response.data;
+  },
+
+  // Extended API endpoints verification
+  getProducts: async () => {
+    const response = await api.get('/products');
+    return response.data;
+  },
+
+  getServices: async () => {
+    const response = await api.get('/services');
+    return response.data;
+  },
+
+  getTestimonials: async () => {
+    const response = await api.get('/testimonials');
+    return response.data;
+  },
+
+  getCompanySettings: async () => {
+    const response = await api.get('/settings/company');
     return response.data;
   }
 };

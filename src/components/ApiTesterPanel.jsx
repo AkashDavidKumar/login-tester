@@ -80,8 +80,8 @@ export const ApiTesterPanel = () => {
       name: 'Test Login Endpoint',
       method: 'POST',
       endpoint: '/auth/login',
-      payload: { email: 'admin@example.com', password: 'password123' },
-      fn: () => authService.login({ email: 'admin@example.com', password: 'password123' })
+      payload: { email: 'info.focus360degree@gmail.com', password: 'password123' },
+      fn: () => authService.login({ email: 'info.focus360degree@gmail.com', password: 'password123' })
     },
     {
       id: 'register',
@@ -92,12 +92,40 @@ export const ApiTesterPanel = () => {
       fn: () => authService.register({ name: 'Test Developer', email: `test_${Date.now()}@qa.com`, password: 'password123' })
     },
     {
+      id: 'products',
+      name: 'Get Products Endpoint',
+      method: 'GET',
+      endpoint: '/products',
+      fn: () => authService.getProducts()
+    },
+    {
+      id: 'services',
+      name: 'Get Services Endpoint',
+      method: 'GET',
+      endpoint: '/services',
+      fn: () => authService.getServices()
+    },
+    {
+      id: 'testimonials',
+      name: 'Get Testimonials Endpoint',
+      method: 'GET',
+      endpoint: '/testimonials',
+      fn: () => authService.getTestimonials()
+    },
+    {
+      id: 'company',
+      name: 'Get Company Settings',
+      method: 'GET',
+      endpoint: '/settings/company',
+      fn: () => authService.getCompanySettings()
+    },
+    {
       id: 'forgot',
       name: 'Test Forgot Password',
       method: 'POST',
       endpoint: '/auth/forgot-password',
-      payload: { email: 'admin@example.com' },
-      fn: () => authService.forgotPassword({ email: 'admin@example.com' })
+      payload: { email: 'info.focus360degree@gmail.com' },
+      fn: () => authService.forgotPassword({ email: 'info.focus360degree@gmail.com' })
     },
     {
       id: 'reset',
@@ -167,10 +195,10 @@ export const ApiTesterPanel = () => {
             <h3 className="text-base font-extrabold text-white flex items-center gap-2">
               Developer API Endpoint Tester
               <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
-                11 TEST SUITES
+                15 TEST SUITES
               </span>
             </h3>
-            <p className="text-xs text-slate-400">Trigger individual authentication endpoints and inspect live responses</p>
+            <p className="text-xs text-slate-400">Trigger individual authentication & API endpoints and inspect live responses</p>
           </div>
         </div>
 
@@ -184,7 +212,7 @@ export const ApiTesterPanel = () => {
         <div className="p-5 space-y-5">
           
           {/* Test Buttons Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
             {tests.map((t) => (
               <button
                 key={t.id}

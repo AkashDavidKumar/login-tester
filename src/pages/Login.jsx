@@ -35,12 +35,12 @@ export const Login = () => {
     }
   }, [isAuthenticated, navigate]);
 
-  // Test credentials filler
+  // Test credentials filler (uses seeded admin superadmin email)
   const handleFillTestUser = () => {
-    setEmail('admin@example.com');
+    setEmail('info.focus360degree@gmail.com');
     setPassword('password123');
     setFieldErrors({});
-    toast.success('Test credentials populated!');
+    toast.success('Test credentials populated (Superadmin)!');
   };
 
   const handleLoginSubmit = async (e) => {
@@ -70,8 +70,8 @@ export const Login = () => {
 
       setRawResponseData(res);
 
-      const token = res.token || res.jwt || res.accessToken;
-      const user = res.user || res.admin || { email: email.trim().toLowerCase(), role: 'editor' };
+      const token = res.token || res.jwt || res.accessToken || res.data?.token || res.data?.jwt || res.data?.accessToken;
+      const user = res.user || res.admin || res.data?.user || res.data?.admin || { email: email.trim().toLowerCase(), role: 'superadmin' };
 
       setPendingAuthResult({ token, user });
 
@@ -104,7 +104,7 @@ export const Login = () => {
   return (
     <AuthLayout
       title="Developer Login Test"
-      subtitle="Verify backend POST /api/auth/login endpoint"
+      subtitle="Verify backend POST /api/v1/auth/login endpoint"
     >
       <div className="relative">
         <LoadingOverlay isVisible={isLoading} message="Authenticating with MongoDB Admin Schema..." />
@@ -148,7 +148,7 @@ export const Login = () => {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@example.com"
+                placeholder="info.focus360degree@gmail.com"
                 disabled={isLoading || !!animationState}
                 className={`glass-input w-full rounded-xl py-2.5 pl-10 pr-4 text-sm placeholder-slate-500 transition-all ${
                   fieldErrors.email ? 'border-rose-500/60 text-rose-200' : 'border-slate-700/60 focus:border-cyan-400'
@@ -180,7 +180,7 @@ export const Login = () => {
               <input
                 type="checkbox"
                 checked={rememberMe}
-                onChange={(e) => setRememberMe(e.target.checked)}
+                onChange={(e) => setRememberMe(e.target.value)}
                 disabled={isLoading || !!animationState}
                 className="h-4 w-4 rounded border-slate-700 bg-slate-800 text-cyan-500 focus:ring-cyan-400 cursor-pointer"
               />
